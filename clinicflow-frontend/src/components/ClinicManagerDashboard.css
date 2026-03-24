@@ -1,0 +1,597 @@
+/* --- 1. GLOBAL & LAYOUT DEFAULTS --- */
+:root {
+  --bg-dark: #1a1a1a;
+  --bg-card: #222;
+  --bg-hover: #262626;
+  --border-color: #333;
+  --primary-blue: #007bff;
+  --accent-teal: #00d4ff;
+  --text-main: #ffffff;
+  --text-muted: #888;
+  --text-dim: #636e72;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #d63031;
+}
+
+.clinic-manager-page-layout {
+  display: flex; 
+  background: var(--bg-dark);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- 2. SIDEBAR NAVIGATION --- */
+.clinic-manager-sidebar {
+  width: 300px; 
+  background: #111;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 25px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 60px;
+  padding-left: 10px;
+  background: linear-gradient(to right, #fff, var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebar-nav button:hover {
+  background: var(--bg-hover);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.sidebar-nav button.active {
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-teal);
+  box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.2);
+}
+
+/* --- 3. MAIN WRAPPER & HEADER --- */
+.clinic-manager-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clinic-manager-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 40px 30px 40px;
+}
+
+.gradient-title {
+  font-size: 38px;
+  margin: 0;
+  background: linear-gradient(to right, #ffffff, var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* --- 4. SEARCH BAR --- */
+.search-wrapper {
+  position: relative;
+  width: 400px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrapper:focus-within {
+  width: 550px;
+}
+
+.modern-search-input {
+  width: 100%;
+  background: #222;
+  border: 1px solid var(--border-color);
+  padding: 14px 15px 14px 50px;
+  border-radius: 14px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.modern-search-input:focus {
+  border-color: var(--accent-teal);
+  background: #282828;
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+}
+
+.search-icon-fixed {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 18px;
+  z-index: 2;
+}
+
+/* --- 5. ADD SHIFT BUTTON --- */
+.add-shift-btn {
+  background: linear-gradient(135deg, var(--accent-teal), #00a8cc);
+  border: none;
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.add-shift-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+}
+
+.add-shift-btn:active {
+  transform: translateY(0);
+}
+
+/* --- 6. DATA TABLES --- */
+.main-content-area {
+  margin: 0 40px 40px 40px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  overflow: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-height: calc(100vh - 200px);
+}
+
+.clinician-table,
+.shifts-table {
+  width: 100%; 
+  border-collapse: collapse;
+}
+
+.clinician-table th,
+.shifts-table th {
+  background: #2a2a2a;
+  padding: 24px 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+}
+
+.clinician-table td,
+.shifts-table td {
+  padding: 20px 20px; 
+  border-bottom: 1px solid #2d2d2d;
+  vertical-align: middle;
+}
+
+.clinician-table tr:hover,
+.shifts-table tr:hover {
+  background: var(--bg-hover);
+  transition: background 0.2s;
+}
+
+/* Clinician Table Cells */
+.table-clinician-cell {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mini-avatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--accent-teal), #00a8cc);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #000;
+}
+
+.clinician-table-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.clinician-table-name:hover {
+  color: var(--accent-teal);
+}
+
+.clinician-table-info {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.specialty-tag {
+  background: rgba(0, 212, 255, 0.15);
+  color: var(--accent-teal);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.qualifications-text {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.status-badge-active {
+  background: rgba(0, 184, 148, 0.15);
+  color: var(--success);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.select-btn {
+  background: var(--primary-blue);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.select-btn:hover {
+  background: #0056cc;
+  transform: translateY(-1px);
+}
+
+.no-data {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 60px 20px !important;
+  font-size: 16px;
+}
+
+/* Shifts Table Cells */
+.date-cell,
+.time-cell,
+.location-cell {
+  color: #fff;
+  font-size: 15px;
+}
+
+.time-cell {
+  font-weight: 600;
+  color: var(--accent-teal);
+}
+
+.location-cell {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.status-badge-shift {
+  background: rgba(0, 184, 148, 0.15);
+  color: var(--success);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.edit-btn,
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.edit-btn:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.delete-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(214, 48, 49, 0.1);
+}
+
+/* --- 7. SHIFTS CONTAINER --- */
+.shifts-container {
+  padding: 20px;
+}
+
+.no-shifts-message {
+  text-align: center;
+  padding: 80px 40px;
+  color: var(--text-muted);
+}
+
+.no-shifts-message p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* --- 8. MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.shift-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(to right, #ffffff, var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 28px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.modal-close:hover {
+  color: var(--danger);
+}
+
+/* --- 9. FORM STYLES --- */
+.shift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  background: #1a1a1a;
+  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--text-main);
+  font-size: 15px;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+  background: #262626;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.form-input::placeholder {
+  color: var(--text-dim);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cancel-btn,
+.submit-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.cancel-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--accent-teal), #00a8cc);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* --- 10. RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+  .clinic-manager-sidebar {
+    width: 250px;
+    padding: 30px 20px;
+  }
+
+  .gradient-title {
+    font-size: 28px;
+  }
+
+  .main-content-area {
+    margin: 0 20px 30px 20px;
+  }
+
+  .clinic-manager-dashboard-header {
+    padding: 25px 20px 20px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .clinic-manager-page-layout {
+    flex-direction: column;
+  }
+
+  .clinic-manager-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar-nav button {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .gradient-title {
+    font-size: 24px;
+  }
+
+  .search-wrapper,
+  .search-wrapper:focus-within {
+    width: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .shift-modal {
+    width: 95%;
+    padding: 25px;
+  }
+}

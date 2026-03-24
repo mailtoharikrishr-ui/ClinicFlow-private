@@ -1,0 +1,416 @@
+/* --- 1. GLOBAL & LAYOUT DEFAULTS --- */
+:root {
+  --bg-dark: #1a1a1a;
+  --bg-card: #222;
+  --bg-hover: #262626;
+  --border-color: #333;
+  --primary-blue: #007bff;
+  --accent-gold: #ffcc00;
+  --text-main: #ffffff;
+  --text-muted: #888;
+  --text-dim: #636e72;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #d63031;
+}
+
+.admin-page-layout {
+  display: flex; 
+  background: var(--bg-dark);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- 2. SIDEBAR NAVIGATION --- */
+.admin-sidebar {
+  width: 300px; 
+  background: #111;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 25px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 60px;
+  padding-left: 10px;
+  background: linear-gradient(to right, #fff, var(--primary-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebar-nav button:hover {
+  background: var(--bg-hover);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.sidebar-nav button.active {
+  background: rgba(0, 123, 255, 0.12);
+  color: var(--primary-blue);
+  box-shadow: inset 0 0 0 1px rgba(0, 123, 255, 0.2);
+}
+
+/* --- 3. MAIN WRAPPER & HEADER --- */
+.admin-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 40px 30px 40px;
+}
+
+.gradient-title {
+  font-size: 38px;
+  margin: 0;
+  background: linear-gradient(to right, #ffffff, var(--primary-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* --- 4. SEARCH BAR (Growing Logic) --- */
+.search-wrapper {
+  position: relative;
+  width: 400px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrapper:focus-within {
+  width: 550px;
+}
+
+.modern-search-input {
+  width: 100%;
+  background: #222;
+  border: 1px solid var(--border-color);
+  padding: 14px 15px 14px 50px;
+  border-radius: 14px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.modern-search-input:focus {
+  border-color: var(--primary-blue);
+  background: #282828;
+  box-shadow: 0 0 25px rgba(0, 123, 255, 0.15);
+}
+
+.search-icon-fixed {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 18px;
+  z-index: 2;
+}
+
+/* --- 5. DATA TABLES (User Management) --- */
+.main-content-area {
+  margin: 0 40px 40px 40px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.user-table { width: 100%; border-collapse: collapse; }
+
+.user-table th {
+  background: #2a2a2a;
+  padding: 24px 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.user-table td {
+  padding: 28px 20px; 
+  border-bottom: 1px solid #2d2d2d;
+  vertical-align: middle;
+}
+
+.table-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mini-avatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-blue), #0056b3);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.user-table-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+}
+
+.user-table-email {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* --- 6. BOOKING RULES CONFIGURATION --- */
+.rules-config-card {
+  padding: 40px;
+}
+
+.rule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #282828;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.rule-info label {
+  display: block;
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.rule-subtext {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.counter-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #1a1a1a;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.count-btn {
+  background: #333;
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.count-btn:hover { background: var(--primary-blue); }
+
+.count-display {
+  font-weight: 700;
+  min-width: 80px;
+  text-align: center;
+}
+
+.btn-save-rules {
+  margin-top: 30px;
+  width: 100%;
+  padding: 18px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-save-rules:hover { transform: translateY(-2px); background: #0069d9; }
+
+/* --- 7. NOTIFICATION TEMPLATES --- */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.template-card {
+  background: #2a2a2a;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: border-color 0.3s;
+}
+
+.template-card:hover { border-color: var(--primary-blue); }
+
+.channel-badge {
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.channel-email { color: #00d2ff; background: rgba(0, 210, 255, 0.1); }
+.channel-sms { color: #ff9f43; background: rgba(255, 159, 67, 0.1); }
+
+/* --- 8. STATUS BADGES & DROPDOWNS --- */
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.status-active { 
+  background: rgba(0, 184, 148, 0.15); 
+  color: #55efc4; 
+  border: 1px solid rgba(0, 184, 148, 0.3); 
+}
+
+.status-rejected { 
+  background: rgba(214, 48, 49, 0.15); 
+  color: #ff7675; 
+  border: 1px solid rgba(214, 48, 49, 0.3); 
+}
+
+.status-pending { 
+  background: rgba(253, 203, 110, 0.15); 
+  color: #ffeaa7; 
+  border: 1px solid rgba(253, 203, 110, 0.3); 
+}
+
+.status-select-dropdown {
+  background: #2d3436;
+  color: white;
+  border: 1px solid #444;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  width: 210px;
+  outline: none;
+}
+
+/* --- 9. BUTTONS & ACTIONS --- */
+.status-btn {
+  background: transparent;
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.status-btn:hover { background: var(--success); color: white; }
+
+.icon-btn {
+  background: #2d2d2d;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover { transform: translateY(-2px); background: #383838; }
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- 10. MODAL STYLES --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center; z-index: 2000;
+}
+
+.details-modal { 
+  background: #fff; 
+  color: #2d3436; 
+  padding: 40px; 
+  border-radius: 24px; 
+  width: 500px; 
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+/* --- 11. THE "SERVICE CATALOG" COMPATIBILITY FIX --- */
+/* This forces the ServiceManagement component to behave as a tab, not a page */
+
+.main-content-area .admin-page-layout {
+  display: block !important; 
+  background: transparent !important;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.main-content-area .admin-page-layout .admin-dashboard-header {
+  display: none !important; /* Hides duplicate header inside tab */
+}
+
+/* Ensures Service Catalog table inherits Dashboard spacing */
+.main-content-area .admin-page-layout .main-content-area {
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
